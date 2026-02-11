@@ -1,0 +1,17 @@
+name: plugin-python-markdown
+version: 1.0.0
+description: "A Python plugin for Markdown processing"
+author: "ARO Team"
+license: MIT
+aro-version: ">=0.1.0"
+
+source:
+  git: "git@github.com:arolang/plugin-python-markdown.git"
+  ref: "main"
+
+provides:
+  - type: python-plugin
+    path: src/
+    python:
+      min-version: "3.9"
+      requirements: requirements.txt
