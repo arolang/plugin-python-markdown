@@ -15,3 +15,24 @@ provides:
     python:
       min-version: "3.9"
       requirements: requirements.txt
+    actions:
+      - name: ToHTML
+        role: own
+        verbs: [tohtml, rendermarkdown]
+        prepositions: [from, with]
+        description: Convert Markdown to HTML
+      - name: ExtractLinks
+        role: own
+        verbs: [extractlinks]
+        prepositions: [from]
+        description: Extract all links from Markdown
+      - name: ExtractHeadings
+        role: own
+        verbs: [extractheadings]
+        prepositions: [from]
+        description: Extract all headings from Markdown
+      - name: WordCount
+        role: own
+        verbs: [wordcount, countwords]
+        prepositions: [from]
+        description: Count words, characters, and lines

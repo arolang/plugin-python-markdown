@@ -11,11 +11,36 @@ from typing import Any, Dict, List
 
 
 def aro_plugin_info() -> Dict[str, Any]:
-    """Return plugin metadata."""
+    """Return plugin metadata with custom action definitions."""
     return {
         "name": "plugin-python-markdown",
         "version": "1.0.0",
-        "actions": ["to-html", "extract-links", "extract-headings", "word-count"]
+        "actions": [
+            {
+                "name": "ToHTML",
+                "role": "own",
+                "verbs": ["tohtml", "rendermarkdown"],
+                "prepositions": ["from", "with"]
+            },
+            {
+                "name": "ExtractLinks",
+                "role": "own",
+                "verbs": ["extractlinks"],
+                "prepositions": ["from"]
+            },
+            {
+                "name": "ExtractHeadings",
+                "role": "own",
+                "verbs": ["extractheadings"],
+                "prepositions": ["from"]
+            },
+            {
+                "name": "WordCount",
+                "role": "own",
+                "verbs": ["wordcount", "countwords"],
+                "prepositions": ["from"]
+            }
+        ]
     }
 
 
